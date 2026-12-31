@@ -1,10 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Асемага чакыруу</title>
 <meta name="claude:search" content="Асемага арналган романтикалуу жолугушуу чакыруусу, кыргызча жана орусча. Суроолор кезек менен чыгат: макулдук, убакыт, жер. Жообу WhatsApp аркылуу жөнөтүлөт.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;800&display=swap">
 <style>
 :root{--bg1:#ffd9e4;--bg2:#f7a8c0;--card:#fffafb;--ink:#5a1a38;--rose:#d62f64;--line:#f6bfd0;color-scheme:light}
-body{background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed var(--bg1);color:var(--ink);font:17px Nunito,system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed var(--bg1);color:var(--ink);font:17px Nunito,system-ui,sans-serif;min-height:100vh}
 main{position:relative;z-index:1;max-width:420px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 button,input,textarea{font:inherit;color:inherit}
 .lang{display:flex;justify-content:flex-end;gap:6px;margin-bottom:14px}
@@ -37,6 +40,7 @@ button,.btn{min-height:48px;touch-action:manipulation;-webkit-tap-highlight-colo
 .lang button{min-height:40px}
 input,textarea{font-size:16px}
 @media(max-width:400px){.card{padding:22px 14px;border-radius:26px}#scratch{border-radius:26px}h1{font-size:1.75rem;margin:12px 0}.big{font-size:3.4rem}}
+.opts.one{grid-template-columns:1fr}
 .back{background:none;border:0;text-decoration:underline;margin-top:14px;cursor:pointer}
 a.btn{display:block;text-decoration:none;margin-bottom:12px}
 .fall{position:fixed;top:-40px;pointer-events:none;animation:fall linear infinite;opacity:.7}
@@ -63,9 +67,9 @@ a.btn{display:block;text-decoration:none;margin-bottom:12px}
 </main>
 <script>
 const T={
-ky:{q1:'Асема, бүгүн жолугалыбы?',yes:'Ооба ❤',no:'Жок',thanks:'Демек, макулсуң! Буга аябай кубанып турам',q2:'Саат канчада жолугабыз?',own:'Же өзүң каалаган убакытты кой',q3:'Кайда баргың келет?',places:['☕ Кафе','🕯️ Ресторан','🎬 Кино','✨ Сейилдөө'],ownPlace:'Же өзүң каалаган жерди жаз',q4:'Мага бир нерсе жазып кой',opt:'Кааласаң эле 🙂',next:'Улантуу',back:'Артка',send:'Жоопту жөнөтүү 💌',hint:'WhatsApp ачылганда «жөнөтүү» белгисин басып кой',sum:'Баары туурабы?',labels:['Убакыт','Жер','Сөзүң'],today:'бүгүн',bye:'Сени чыдамсыздык менен күтөм ❤',m:['Макул, жолугалы ❤','Бүгүн саат ','Бара турган жер: ']},
-ru:{q1:'Асема, увидимся сегодня?',yes:'Да ❤',no:'Нет',thanks:'Так ты согласилась, я так рад за это',q2:'Во сколько встретимся?',own:'Или выбери своё время',q3:'Куда хочешь пойти?',places:['☕ Кафе','🕯️ Ресторан','🎬 Кино','✨ Прогулка'],ownPlace:'Или напиши своё место',q4:'Напиши мне что-нибудь',opt:'Если хочешь 🙂',next:'Дальше',back:'Назад',send:'Отправить ответ 💌',hint:'Когда откроется WhatsApp, нажми «отправить»',sum:'Всё верно?',labels:['Время','Место','Твои слова'],today:'сегодня',bye:'Жду тебя с нетерпением ❤',m:['Да, давай увидимся ❤','Сегодня в ','Куда пойдём: ']}};
-let lang='ru',step=1,nos=0,time='',place=-1,custom='',note='';
+ky:{q1:'Асема, бүгүн жолугалыбы?',yes:'Ооба ❤',no:'Жок',thanks:'Демек, макулсуң! Буга аябай кубанып турам',q2:'Саат канчада жолугабыз?',own:'Же өзүң каалаган убакытты кой',q3:'Кайда баргың келет?',places:['☕ Кафе','🕯️ Ресторан','🎬 Кино','✨ Сейилдөө'],ownPlace:'Же өзүң каалаган жерди жаз',q4:'Мага бир нерсе жазып кой',opt:'Кааласаң эле 🙂',next:'Улантуу',back:'Артка',send:'Жоопту жөнөтүү 💌',hint:'WhatsApp ачылганда «жөнөтүү» белгисин басып кой',sum:'Баары туурабы?',qg:'Эмне ойнойбуз?',games:['🎮 PlayStation','💬 Сүйлөшөбүз','🤝 Жолукканда чечебиз'],gameLabel:'Эмне кылабыз',labels:['Убакыт','Жер','Сөзүң'],today:'бүгүн',bye:'Сени чыдамсыздык менен күтөм ❤',m:['Макул, жолугалы ❤','Бүгүн саат ','Бара турган жер: ']},
+ru:{q1:'Асема, увидимся сегодня?',yes:'Да ❤',no:'Нет',thanks:'Так ты согласилась, я так рад за это',q2:'Во сколько встретимся?',own:'Или выбери своё время',q3:'Куда хочешь пойти?',places:['☕ Кафе','🕯️ Ресторан','🎬 Кино','✨ Прогулка'],ownPlace:'Или напиши своё место',q4:'Напиши мне что-нибудь',opt:'Если хочешь 🙂',next:'Дальше',back:'Назад',send:'Отправить ответ 💌',hint:'Когда откроется WhatsApp, нажми «отправить»',sum:'Всё верно?',qg:'Во что поиграем?',games:['🎮 PlayStation','💬 Просто поболтаем','🤝 Решим при встрече'],gameLabel:'Чем займёмся',labels:['Время','Место','Твои слова'],today:'сегодня',bye:'Жду тебя с нетерпением ❤',m:['Да, давай увидимся ❤','Сегодня в ','Куда пойдём: ']}};
+let lang='ru',game=-1,step=1,nos=0,time='',place=-1,custom='',note='';
 const card=document.getElementById('card');
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const placeName=()=>custom.trim()||(place>=0?T[lang].places[place].replace(/^\S+ /,''):'');
@@ -74,7 +78,7 @@ function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   const chip=(k,v,l,on)=>`<button type="button" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
-  const back=`<button type="button" class="back" data-go="${step-1}">${t.back}</button>`;
+  const back=`<button type="button" class="back" data-go="${{2:1,3:2,3.5:3,4:3.5,5:4}[step]}">${t.back}</button>`;
   if(step===1){
     const s=1-nos*.2;
     card.innerHTML=`<span class="big">💝</span><h1>${t.q1}</h1><div class="row"><button type="button" class="btn" data-go="1.5" style="font-size:${1+nos*.12}rem">${t.yes}</button>${nos<5?`<button type="button" class="btn alt" id="no" style="transform:scale(${s})">${t.no}</button>`:''}</div>`;
@@ -83,18 +87,20 @@ function render(){
   }else if(step===2){
     card.innerHTML=`<h1>${t.q2}</h1><div class="opts">${['16:00','22:00'].map(v=>chip('time',v,v,time===v)).join('')}</div><label>${t.own}<input type="time" id="time" value="${time}"></label><button type="button" class="btn" id="next" data-go="3" ${time?'':'disabled'}>${t.next}</button><br>${back}`;
   }else if(step===3){
-    card.innerHTML=`<span class="big">🌹</span><h1>${t.q3}</h1><div class="opts">${t.places.map((p,i)=>chip('place',i,p,place===i)).join('')}</div><input id="own" aria-label="${t.ownPlace}" placeholder="${t.ownPlace}" value="${esc(custom)}"><button type="button" class="btn" id="next" data-go="4" ${placeName()?'':'disabled'}>${t.next}</button><br>${back}`;
+    card.innerHTML=`<span class="big">🌹</span><h1>${t.q3}</h1><div class="opts">${t.places.map((p,i)=>chip('place',i,p,place===i)).join('')}</div><input id="own" aria-label="${t.ownPlace}" placeholder="${t.ownPlace}" value="${esc(custom)}"><button type="button" class="btn" id="next" data-go="3.5" ${placeName()?'':'disabled'}>${t.next}</button><br>${back}`;
+  }else if(step===3.5){
+    card.innerHTML=`<span class="big">🎲</span><h1>${t.qg}</h1><div class="opts one">${t.games.map((g,i)=>chip('game',i,g,game===i)).join('')}</div><button type="button" class="btn" data-go="4" ${game<0?'disabled':''}>${t.next}</button><br>${back}`;
   }else if(step===4){
     card.innerHTML=`<span class="big">💌</span><h1>${t.q4}</h1><textarea id="note" rows="3" aria-label="${t.q4}" placeholder="${t.opt}">${esc(note)}</textarea><button type="button" class="btn" data-go="5">${t.next}</button><br>${back}`;
   }else{
-    const rows=[[t.labels[0],t.today+' '+time],[t.labels[1],placeName()]];
+    const rows=[[t.labels[0],t.today+' '+time],[t.labels[1],placeName()],[t.gameLabel,T[lang].games[game]]];
     if(note.trim())rows.push([t.labels[2],note.trim()]);
     card.innerHTML=`<span class="big">💞</span><h1>${t.sum}</h1><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p><b>${t.bye}</b></p><a class="btn" id="send" target="_blank" rel="noopener">${t.send}</a><p>${t.hint}</p>${back}`;
     link();
   }
 }
-const msg=()=>{const m=T[lang].m;return m[0]+'\n'+m[1]+time+'\n'+m[2]+placeName()+(note.trim()?'\n'+note.trim():'')+'\n— Асема'};
-const link=()=>document.getElementById('send').href='https://wa.me/996552055729?text='+encodeURIComponent(msg());
+const msg=()=>{const m=T[lang].m;return m[0]+'\n'+m[1]+time+'\n'+m[2]+placeName()+'\n'+T[lang].gameLabel+': '+T[lang].games[game]+(note.trim()?'\n'+note.trim():'')+'\n— Асема'};
+const link=()=>{const a=document.getElementById('send');a.href='https://api.whatsapp.com/send?phone=996552055729&text='+encodeURIComponent(msg());if(window.self===window.top)a.removeAttribute('target')};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
@@ -102,6 +108,7 @@ document.addEventListener('click',e=>{
   else if(d.go)step=+d.go;
   else if(b.id==='no')nos++;
   else if(d.time)time=d.time;
+  else if(d.game)game=+d.game;
   else if(d.place){place=+d.place;custom=''}
   render();
 });
